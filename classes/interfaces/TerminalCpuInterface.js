@@ -13,7 +13,7 @@ class TerminalCpuInterface extends CpuInterface {
     this.color = blessed.helpers.attrToBinary({ fg: COLOR })
     this.frameBuffer = this.createFrameBuffer()
     this.soundEnabled = false
-    this.keys = null
+    this.keys = 0
     this.resolveKey = null
 
     this.screen.key(['escape', 'C-c'], () => {
@@ -57,7 +57,7 @@ class TerminalCpuInterface extends CpuInterface {
   }
 
   clearDisplay() {
-    this.frameBuffer = createFrameBuffer()
+    this.frameBuffer = this.createFrameBuffer()
     this.screen.clearRegion(0, DISPLAY_WIDTH, 0, DISPLAY_HEIGHT)
   }
 
@@ -88,9 +88,13 @@ class TerminalCpuInterface extends CpuInterface {
     return this.keys
   }
 
-  enableSound() {}
+  enableSound() {
+    this.soundEnabled = true
+  }
 
-  disableSound() {}
+  disableSound() {
+    this.soundEnabled = false
+  }
 }
 
 module.exports = {
